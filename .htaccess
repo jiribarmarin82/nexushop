@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine on
+
+    # 1. Redirigir la raíz del dominio a la carpeta public
+    RewriteRule ^$ public/ [L]
+
+    # 2. Redirigir cualquier otra petición a la carpeta public
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
+
+# IMPORTANTE DE SEGURIDAD PARA HOSTING
+# Como estamos en la raíz, debemos prohibir el acceso a archivos sensibles
+# que ahora están expuestos (como .env, composer.json, etc.)
+<FilesMatch "^\.env|composer\.(json|lock)|config|src|vendor">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
